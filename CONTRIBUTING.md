@@ -12,15 +12,6 @@ To learn about NI ATE Core Configurations, visit [NI ATE Core Configurations].
 
 This layer is not built on its own. It is checked out together with its dependent layers (openembedded-core, Toradex, Mender community layers, and so on) using the [ateccgen2-manifest] repository. Follow the instructions in that repository to set up a workspace and build the layer.
 
-After the workspace is set up, `buildconf/export` initializes the build environment. On first use, it copies the sample configuration from `buildconf/` into the build directory:
-
-```sh
-. layers/meta-ateccgen2/buildconf/export
-bitbake ateccgen2-minimal-image
-```
-
-The layer is compatible with the Yocto Project **kirkstone** release (see `conf/layer.conf`).
-
 ## Repository Layout
 
 | Path | Contents |
