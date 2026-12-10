@@ -4,8 +4,8 @@ DESCRIPTION = "Recipe to install RCU Service into RCU image"
 require rcu-service-src.inc
 require rcu-service-cpp.inc
 
-# Stage the runtime libraries without changing the existing TLS implementation.
-PACKAGECONFIG[ni-tls-libs] = ",,,nitlsconfiglib"
+# Install the runtime libraries without changing the existing TLS implementation.
+RDEPENDS:${PN} += "nitlsconfiglib"
 
 inherit systemd
 SYSTEMD_AUTO_ENABLE = "enable"
