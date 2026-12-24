@@ -1,0 +1,7 @@
+file_version: 1
+display_name_en: NI ATE Core Rack Controller
+certificate_mode: ManagedSelfSigned
+certificate_chain: File:///data/rcu-service/config/managed/server-cert.pem
+certificate_key: File:///data/rcu-service/config/managed/server-key.pem
+client_mode: ManagedSelfSigned
+trusted_certificates: Directory:///data/rcu-service/config/managed/trusted.d

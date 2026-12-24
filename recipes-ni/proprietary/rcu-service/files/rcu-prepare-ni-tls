@@ -1,0 +1,31 @@
+#!/bin/sh
+set -eu
+umask 077
+
+config_dir=/data/rcu-service/config
+config="$config_dir/ni-ate-core.conf.yml"
+caps="$config_dir/ni-ate-core.caps.yml"
+
+if ! awk '$2 == "/data" { found = 1 } END { exit !found }' /proc/mounts; then
+    echo "Mount /data before preparing the rack TLS policy." >&2
+    exit 1
+fi
+
+install -d -m 0700 "$config_dir" "$config_dir/managed" "$config_dir/managed/trusted.d"
+
+if [ -L "$config" ] || { [ -e "$config" ] && [ ! -f "$config" ]; }; then
+    echo "Expected a regular rack TLS policy at $config." >&2
+    exit 1
+fi
+
+if [ ! -e "$caps" ] && [ ! -L "$caps" ]; then
+    ln -s /usr/share/rcu-service/ni-ate-core.caps.yml "$caps"
+fi
+
+# Start an unprovisioned rack in compatibility mode without replacing an existing policy.
+if [ ! -f "$config" ]; then
+    staged=$(mktemp "$config_dir/.ni-ate-core.XXXXXX")
+    trap 'rm -f "$staged"' EXIT
+    install -m 0600 /usr/share/rcu-service/ni-ate-core.unmanaged.conf.yml "$staged"
+    ln "$staged" "$config"
+fi
