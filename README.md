@@ -11,6 +11,20 @@ Building the Layer
 
 To build the meta-ateccgen2 layer, follow the instructions available on [Github].
 
+### RCU NI TLS runtime packages
+
+The `rcu-service` package requires the NI TLS runtime packages. Set these
+variables in the private build configuration before building `rcu-service`
+or an image that includes it:
+
+| Variables | Value |
+| --- | --- |
+| `RCU_NITLSCONFIG_VERSION`, `RCU_NITLSCONFIG_URI`, `RCU_NITLSCONFIG_SHA256` | Exact NI export version, HTTPS URL to the release AArch64 `libnitlsconfig.so` binary (not the entire export), and SHA-256 of that binary. |
+| `RCU_OPENSSL_NI_VERSION`, `RCU_OPENSSL_NI_URI`, `RCU_OPENSSL_NI_SHA256` | Exact compatible NI export version, HTTPS URL to the release AArch64 `libcrypto-ni.so.3` binary, and SHA-256 of that binary. |
+
+Configure download credentials outside the layer. Do not commit credentials
+or private download endpoints here.
+
 Contact
 ----
 Email [licensing@ni.com]

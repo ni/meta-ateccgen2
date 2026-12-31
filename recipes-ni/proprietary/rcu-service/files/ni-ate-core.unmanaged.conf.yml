@@ -1,0 +1,7 @@
+file_version: 1
+display_name_en: NI ATE Core Rack Controller (legacy compatibility)
+certificate_mode: Unmanaged
+certificate_chain: File:///etc/ssl/certs/ni_ate_core_cert.pem
+certificate_key: File:///etc/ssl/private/ni_ate_core_private.key
+client_mode: Disabled
+trusted_certificates: File:///data/rcu-service/config/ni-ate-core-client-trust.pem
